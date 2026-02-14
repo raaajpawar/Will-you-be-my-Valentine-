@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Ananya ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            background-color: #fff0f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #container {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 450px;
+            width: 85%;
+        }
+
+        h1 { color: #ff4d6d; margin-bottom: 20px; font-weight: 800; }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            z-index: 999;
+        }
+
+        #noBtn {
+            background-color: #eeeeee;
+            color: #757575;
+            position: relative;
+        }
+
+        .hidden { display: none; }
+
+        .phil-gif {
+            width: 100%;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.2);
+        }
+
+        #teasing-msg {
+            margin-top: 20px;
+            color: #ff758f;
+            font-weight: 500;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="question-screen">
+            <div style="font-size: 50px; margin-bottom: 10px;">🐶</div>
+            <h1>Ananya, will you be my Valentine?</h1>
+            <div class="buttons">
+                <button id="yesBtn" onclick="celebrate()">Yes! 💖</button>
+                <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No 🤨</button>
+            </div>
+            <p id="teasing-msg"></p>
+        </div>
+
+        <div id="success-screen" class="hidden">
+            <h1 style="color: #ff4d6d;">IT'S A DATE!</h1>
+            <p style="font-size: 1.2rem; color: #590d22;">Knew you'd say yes, Ananya! 😉</p>
+            <img class="phil-gif" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Z0bjJ4Znp0Z3h4Z3h4Z3h4Z3h4Z3h4Z3h4Z3h4Z3h4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l2JhORT5IFXc6EYFd/giphy.gif" alt="Phil Dunphy Celebrating">
+            <p style="margin-top: 15px; font-style: italic; color: #888;">Prepare for the best Valentine's Day!</p>
+        </div>
+    </div>
+
+    <script>
+        const messages = [
+            "Nice try, Phil wouldn't approve!",
+            "Phil Dunphy: 'I'm a cool dad, and I say click Yes!'",
+            "Error: No button is playing hard to get!",
+            "Don't be a Claire, just say Yes!",
+            "Phil is waiting for your answer..."
+        ];
+        let msgCount = 0;
+
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const msg = document.getElementById('teasing-msg');
+
+            // Move No button to random spot
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Make Yes button grow bigger
+            let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 5) + 'px';
+            yesBtn.style.padding = (currentSize / 1.5 + 5) + 'px ' + (currentSize * 2) + 'px';
+
+            // Change teasing text
+            msg.innerText = messages[msgCount % messages.length];
+            msgCount++;
+        }
+
+        function celebrate() {
+            document.getElementById('question-screen').classList.add('hidden');
+            document.getElementById('success-screen').classList.remove('hidden');
+            
+            // Continuous Confetti for 4 seconds
+            var duration = 4 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
